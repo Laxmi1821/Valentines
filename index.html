@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html  lang="en">
+<head>
+   <meta  charset="UTF-8"  />
+   <title>Be  My  Valentine?</title>
+   <style>
+       body  {
+           margin: 0;
+           height:  100vh;
+          display:  flex;
+           justify-content:  center;
+          align-items:  center;
+           font-family: "Segoe  UI",  sans-serif;
+           background: radial-gradient(circle  at  top,  #ff9a9e,  #fecfef, #fbc2eb);
+           overflow:  hidden;
+       }
+
+       .card {
+           text-align:  center;
+          background:  rgba(255,  255,  255,  0.9);
+          padding:  30px  40px;
+          border-radius:  20px;
+           box-shadow:  0 10px  30px  rgba(0,  0,  0, 0.15);
+           position:  relative;
+       }
+
+       h1 {
+           margin-bottom:  10px;
+          color:  #e63946;
+       }
+
+       p  {
+          margin-bottom:  25px;
+           color:  #555;
+          font-size:  1.05rem;
+       }
+
+       .hearts  {
+          position:  absolute;
+           top: -20px;
+           left:  50%;
+          transform:  translateX(-50%);
+           font-size:  28px;
+       }
+
+       button  {
+           border:  none;
+          padding:  10px  22px;
+          margin:  0  10px;
+           border-radius: 999px;
+           font-size:  1rem;
+          cursor:  pointer;
+           transition:  transform 0.15s  ease,  box-shadow  0.15s  ease, background  0.2s;
+       }
+
+       #yesBtn  {
+          background:  #ff4b5c;
+           color:  white;
+          box-shadow:  0  4px  10px rgba(255,  75,  92,  0.4);
+       }
+
+       #yesBtn:hover {
+           transform:  translateY(-2px)  scale(1.03);
+          box-shadow:  0  6px  14px rgba(255,  75,  92,  0.5);
+          background:  #ff1f3c;
+       }
+
+       #noBtn  {
+          background:  #f1f1f1;
+           color:  #444;
+          position:  absolute;
+       }
+
+       #message  {
+          margin-top:  20px;
+           font-weight: 600;
+           color:  #e63946;
+          min-height:  24px;
+       }
+    </style>
+</head>
+<body>
+    <div class="card">
+       <div  class="hearts">❤️  💕  ❤️</div>
+       <h1>Will  you be  my  Valentine?</h1>
+       <p>There’s  only  one right  answer…  choose  wisely.</p>
+
+       <div style="margin-top:  20px;  position:  relative;  height: 60px;">
+           <button  id="yesBtn">Yes  💘</button>
+          <button  id="noBtn">No  😈</button>
+       </div>
+
+       <div id="message"></div>
+    </div>
+
+   <script>
+       const  noBtn  = document.getElementById("noBtn");
+       const  yesBtn  =  document.getElementById("yesBtn");
+       const  message =  document.getElementById("message");
+
+       //  Position  the "No"  button  initially  near  the "Yes"  button
+       function  placeNoButtonInitially()  {
+          const  rect  =  yesBtn.getBoundingClientRect();
+          noBtn.style.left  =  rect.right  -  rect.left +  40  +  "px";
+          noBtn.style.top  =  "0px";
+       }
+
+       placeNoButtonInitially();
+
+       // Make  the  "No"  button  run away  on  hover
+       noBtn.addEventListener("mouseover",  ()  => {
+           const  card  = document.querySelector(".card").getBoundingClientRect();
+           const  btnRect  = noBtn.getBoundingClientRect();
+
+           const  maxX =  card.width  -  btnRect.width  - 20;
+           const  maxY  = 60  -  btnRect.height;  //  within the  button  container  height
+
+          const  randomX  =  Math.random() *  maxX;
+           const  randomY =  Math.random()  *  maxY;
+
+          noBtn.style.left  =  randomX  + "px";
+           noBtn.style.top  =  randomY +  "px";
+       });
+
+       yesBtn.addEventListener("click",  ()  => {
+           message.textContent  =  "Yay! You  made  my  heart  so happy  💖";
+       });
+    </script>
+</body>
+</html>
